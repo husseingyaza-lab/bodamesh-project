@@ -12,9 +12,14 @@ class MessageStore:
    db.execute("CREATE INDEX IF NOT EXISTS idx_messages_status ON messages(status)")
  def put(self,message,status="queued"):
   message.validate()
+  raw=message.to_json()
   with self._connect() as db:
-   cur=db.execute("INSERT OR IGNORE INTO messages VALUES (?, ?, ?, ?, NULL)",(message.message_id,message.to_json(),status,time.time()))
-   return cur.rowcount==1
+   cur=db.execute("INSERT OR IGNORE INTO messages VALUES (?, ?, ?, ?, NULL)",(message.message_id,raw,status,time.time()))
+   if cur.rowcount==1: return True
+   existing=db.execute("SELECT body FROM messages WHERE message_id=?",(message.message_id,)).fetchone()
+   if existing is None: raise RuntimeError("message disappeared during duplicate check")
+   if existing[0]!=raw: raise ValueError("message ID collision: existing ID has different content")
+   return False
  def get(self,message_id):
   with self._connect() as db: row=db.execute("SELECT body FROM messages WHERE message_id=?",(message_id,)).fetchone()
   return Message.from_json(row[0]) if row else None
@@ -28,7 +33,9 @@ class MessageStore:
   return out
  def mark(self,message_id,status,error=None):
   if status not in {"queued","received","delivered","expired","rejected"}: raise ValueError("invalid message status")
-  with self._connect() as db: db.execute("UPDATE messages SET status=?,last_error=? WHERE message_id=?",(status,error,message_id))
+  with self._connect() as db:
+   cur=db.execute("UPDATE messages SET status=?,last_error=? WHERE message_id=?",(status,error,message_id))
+   if cur.rowcount==0: raise KeyError("unknown message ID")
  def all_records(self):
   with self._connect() as db: rows=db.execute("SELECT message_id,body,status,received_at,last_error FROM messages ORDER BY received_at DESC").fetchall()
   return [{"message_id":r[0],"message":Message.from_json(r[1]).to_dict(),"status":r[2],"received_at":r[3],"last_error":r[4]} for r in rows]
