@@ -47,3 +47,7 @@ Say: “This is a software simulation of the application workflow. It demonstrat
 
 ## Recovery
 Stop the server with Ctrl+C. The SQLite database remains on disk. Restart the dashboard with the same `--db` path to show persistence.
+
+
+## Dashboard network safety
+The dashboard binds to 127.0.0.1 by default and has no authentication. Keep that default for the workshop. Do not expose it to a facility network or the public internet. The optional `--allow-remote` switch is for isolated trusted lab testing only and is not production-ready.
