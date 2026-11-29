@@ -90,3 +90,12 @@ Do not claim stockout reduction, improved patient outcomes, cost savings or prod
 ## Current status
 
 The current repository contains an application-layer logical software prototype and synthetic browser simulation. No physical LoRa transmission, radio-range result, battery-runtime result, UCC approval, facility approval or supervised pilot result is asserted by this checklist.
+
+
+## Regulatory references
+
+- UCC, [Type Approval Application](https://www.ucc.co.ug/type-approval-application/) — application process, published fees and notice to secure type approval before importing, installing or operating applicable equipment.
+- UCC, [Framework on Type Approval of Communications Equipment in Uganda (15 March 2022)](https://www.ucc.co.ug/wp-content/uploads/2023/10/TYPE-APPROVAL-FRAMEWORK-FOR-COMMUNICATIONS-EQUIPMENT-IN-UGANDA.pdf) — scope, device classifications, provisional approval and Annex III SRD categories.
+- UCC, [Spectrum management](https://www.ucc.co.ug/spectrum/) — spectrum allocation, licensing and technical resources.
+
+These sources do not determine the regulatory status of an unspecified Boda-Mesh module. Obtain UCC guidance for the exact manufacturer, model, frequency, power/EIRP, antenna and operating mode before procurement or transmission.
