@@ -32,6 +32,7 @@ Open `demo/interactive-simulation.html` directly in a modern browser. It is a st
 - `docs/FIRMWARE_INTEGRATION.md` — embedded integration contract.
 - `docs/HARDWARE_SELECTION.md` — provisional hardware categories and selection checks.
 - `docs/PILOT_PLAN.md` — pilot stages and evidence plan.
+- `docs/VALIDATION_CHECKLIST.md` — staged readiness gates, hardware/radio test checklist and pilot evaluation record.
 - `docs/DEMO_RUNBOOK.md` — Python dashboard/CLI demo instructions.
 - `docs/CAIRO_WORKSHOP_SPEECH_AND_DEMO.md` — three-member pitch, judge Q&A and presentation discipline.
 - `docs/RESEARCH_AND_EXECUTION_BRIEF.md` — evidence, technical positioning, staged pilot and metrics.
