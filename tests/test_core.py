@@ -25,4 +25,15 @@ class BodaMeshTests(unittest.TestCase):
   self.assertEqual(first["status"],"stored"); self.assertTrue(first["ack"]); self.assertEqual(second["status"],"duplicate"); self.assertEqual(len(self.hospital.store.all_records()),1)
  def test_negative_quantity(self):
   with self.assertRaises(ValueError): self.clinic.create_stock_report("HF-01",[{"item_code":"X","quantity":-1}])
+ def test_existing_rider_copy_acknowledges_clinic(self):
+  m=self.clinic.create_stock_report("HF-ACK2",[{"item_code":"ITEM-3","quantity":2}])
+  self.boda.store.put(m,"received")
+  self.assertEqual(self.boda.collect(self.clinic),1)
+  self.assertEqual(self.clinic.store.all_records()[0]["status"],"delivered")
+ def test_existing_hospital_copy_acknowledges_rider(self):
+  m=self.clinic.create_stock_report("HF-ACK3",[{"item_code":"ITEM-4","quantity":3}])
+  self.boda.store.put(m,"received")
+  self.hospital.store.put(m,"received")
+  self.assertEqual(self.boda.deliver_to(self.hospital),1)
+  self.assertEqual(self.boda.store.all_records()[0]["status"],"delivered")
 if __name__=="__main__": unittest.main()
