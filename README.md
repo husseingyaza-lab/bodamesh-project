@@ -18,16 +18,23 @@ bodamesh-dashboard --db ./demo-data/hospital.sqlite3
 ```
 Open http://127.0.0.1:8080. The dashboard includes `GET /health`, `GET /api/records`, and `POST /api/messages`; the ingest endpoint acknowledges only after the local SQLite write and returns a duplicate acknowledgement for repeated IDs.
 
+## Interactive workshop simulation
+Open `demo/interactive-simulation.html` directly in a modern browser. It is a standalone offline simulation with step/auto-run controls, simulated internet outage, message lifecycle, synthetic ORS stock report and event log. It does not use live radio, GPS or real facility data. See `demo/README.md`.
+
 ## Repository map
 - `src/bodamesh/` — protocol, SQLite queue, node roles, simulation and dashboard/API.
 - `tests/` — automated tests.
+- `demo/interactive-simulation.html` — standalone browser simulation.
+- `demo/README.md` — browser simulation instructions and limitations.
 - `docs/ORIGINAL_PROPOSAL.md` — preserved original proposal.
 - `docs/PROTOCOL.md`, `docs/ARCHITECTURE.md` — application protocol and architecture.
 - `docs/SECURITY_PRIVACY.md` — security/privacy baseline.
 - `docs/FIRMWARE_INTEGRATION.md` — embedded integration contract.
 - `docs/HARDWARE_SELECTION.md` — provisional hardware categories and selection checks.
 - `docs/PILOT_PLAN.md` — pilot stages and evidence plan.
-- `docs/DEMO_RUNBOOK.md` — workshop demo instructions.
+- `docs/DEMO_RUNBOOK.md` — Python dashboard/CLI demo instructions.
+- `docs/CAIRO_WORKSHOP_SPEECH_AND_DEMO.md` — three-member pitch, judge Q&A and presentation discipline.
+- `docs/RESEARCH_AND_EXECUTION_BRIEF.md` — evidence, technical positioning, staged pilot and metrics.
 - `docs/WORKSHOP_BRIEF.md` — presentation-ready progress summary.
 
 Use synthetic data for demonstrations. Do not enter patient-identifiable information. HMAC does not encrypt data; production requires reviewed AEAD and per-device key management. Hardware frequency, power, duty cycle and equipment approval must be verified with UCC before deployment.
