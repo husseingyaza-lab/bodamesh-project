@@ -39,6 +39,13 @@ class BodaMeshTests(unittest.TestCase):
   self.assertEqual(self.hospital.store.all_records()[0]["status"],"delivered")
   self.assertEqual(self.hospital.store.get(m.message_id).hop_count,1)
   self.assertEqual(self.boda.store.all_records()[0]["status"],"delivered")
+ def test_motorcycle_to_motorcycle_relay_acknowledges_durable_copy(self):
+  m=self.clinic.create_stock_report("HF-RELAY",[{"item_code":"ITEM-RELAY","quantity":5}])
+  self.boda.collect(self.clinic)
+  peer=MotorcycleNode("boda-b",MessageStore(Path(self.tmp.name)/"peer.db"))
+  self.assertEqual(self.boda.relay_to(peer),1)
+  self.assertEqual(self.boda.store.all_records()[0]["status"],"delivered")
+  self.assertEqual(peer.store.get(m.message_id).hop_count,2)
  def test_non_finite_quantity_rejected(self):
   for value in (float("nan"),float("inf"),float("-inf")):
    with self.assertRaises(ValueError): self.clinic.create_stock_report("HF-NAN",[{"item_code":"ITEM-NAN","quantity":value}])
