@@ -16,16 +16,18 @@ python -m unittest discover -s tests -v
 bodamesh-demo --db-dir ./demo-data
 bodamesh-dashboard --db ./demo-data/hospital.sqlite3
 ```
-Open http://127.0.0.1:8080. For smoke testing without installing, use `PYTHONPATH=src python -m bodamesh.demo --db-dir ./demo-data` and `PYTHONPATH=src python -m bodamesh.dashboard --db ./demo-data/hospital.sqlite3`.
+Open http://127.0.0.1:8080. The dashboard includes `GET /health`, `GET /api/records`, and `POST /api/messages`; the ingest endpoint acknowledges only after the local SQLite write and returns a duplicate acknowledgement for repeated IDs.
 
 ## Repository map
-- `src/bodamesh/protocol.py` — envelope, validation and HMAC demonstration helper.
-- `src/bodamesh/store.py` — durable SQLite queues.
-- `src/bodamesh/nodes.py` — clinic, motorcycle and hospital roles.
-- `src/bodamesh/demo.py` — software simulation.
-- `src/bodamesh/dashboard.py` — offline dashboard and JSON API.
+- `src/bodamesh/` — protocol, SQLite queue, node roles, simulation and dashboard/API.
 - `tests/` — automated tests.
-- `docs/` — architecture, protocol, security, pilot plan and workshop brief.
 - `docs/ORIGINAL_PROPOSAL.md` — preserved original proposal.
+- `docs/PROTOCOL.md`, `docs/ARCHITECTURE.md` — application protocol and architecture.
+- `docs/SECURITY_PRIVACY.md` — security/privacy baseline.
+- `docs/FIRMWARE_INTEGRATION.md` — embedded integration contract.
+- `docs/HARDWARE_SELECTION.md` — provisional hardware categories and selection checks.
+- `docs/PILOT_PLAN.md` — pilot stages and evidence plan.
+- `docs/DEMO_RUNBOOK.md` — workshop demo instructions.
+- `docs/WORKSHOP_BRIEF.md` — presentation-ready progress summary.
 
-Use synthetic data for demonstrations. Do not enter patient-identifiable information. HMAC does not encrypt data; production requires reviewed AEAD and per-device key management.
+Use synthetic data for demonstrations. Do not enter patient-identifiable information. HMAC does not encrypt data; production requires reviewed AEAD and per-device key management. Hardware frequency, power, duty cycle and equipment approval must be verified with UCC before deployment.
