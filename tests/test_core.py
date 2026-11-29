@@ -44,6 +44,7 @@ class BodaMeshTests(unittest.TestCase):
    with self.assertRaises(ValueError): self.clinic.create_stock_report("HF-NAN",[{"item_code":"ITEM-NAN","quantity":value}])
  def test_message_id_collision_rejected(self):
   first=self.clinic.create_stock_report("HF-COLLISION",[{"item_code":"ITEM-5","quantity":1}])
+  self.hospital.store.put(first,"received")
   altered=Message.from_json(first.to_json())
   altered.payload["items"][0]["quantity"]=99
   with self.assertRaisesRegex(ValueError,"message ID collision"):
