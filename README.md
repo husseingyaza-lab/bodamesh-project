@@ -16,7 +16,7 @@ python -m unittest discover -s tests -v
 bodamesh-demo --db-dir ./demo-data
 bodamesh-dashboard --db ./demo-data/hospital.sqlite3
 ```
-Open http://127.0.0.1:8080. The dashboard includes `GET /health`, `GET /api/records`, and `POST /api/messages`; the ingest endpoint acknowledges only after the local SQLite write and returns a duplicate acknowledgement for repeated IDs.
+Open http://127.0.0.1:8080. The dashboard includes `GET /health`, `GET /api/records`, and `POST /api/messages`; the ingest endpoint acknowledges only after the local SQLite write and returns a duplicate acknowledgement for repeated IDs. The dashboard has no authentication and binds to loopback by default; do not expose it to a facility LAN or the public internet. The optional `--allow-remote` flag is only for isolated trusted lab testing.
 
 ## Interactive workshop simulation
 Open `demo/interactive-simulation.html` directly in a modern browser. It is a standalone offline simulation with step/auto-run controls, simulated internet outage, message lifecycle, synthetic ORS stock report and event log. It does not use live radio, GPS or real facility data. See `demo/README.md`.
