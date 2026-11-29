@@ -9,9 +9,10 @@ An offline, delay-tolerant logistics reporting network using LoRa-equipped motor
 - SQLite durable queues for clinic, motorcycle and hospital logical nodes.
 - Store-carry-forward workflow in a deterministic software simulation.
 - Duplicate rejection through message-ID uniqueness.
+- Hospital-side local HTTP ingestion endpoint: POST /api/messages validates and stores a report, then acknowledges after database commit; duplicates receive a distinct acknowledgement.
+- Offline dashboard and JSON read API.
 - HMAC-SHA256 integrity/authentication demonstration helper (not encryption).
-- Local hospital dashboard and JSON API.
-- Automated tests for end-to-end logical delivery, duplicate rejection, expiry, hop limits, integrity and invalid stock quantities.
+- Automated tests for end-to-end logical delivery, duplicate rejection, expiry, hop limits, integrity, ingest acknowledgement and invalid stock quantities.
 
 ## What this proves
 The application-level data lifecycle can be exercised without cellular data or an internet service. It provides a reproducible base for hardware integration.
