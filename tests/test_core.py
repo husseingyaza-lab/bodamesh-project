@@ -35,5 +35,12 @@ class BodaMeshTests(unittest.TestCase):
   self.boda.store.put(m,"received")
   self.hospital.store.put(m,"received")
   self.assertEqual(self.boda.deliver_to(self.hospital),1)
+  self.assertEqual(self.hospital.store.all_records()[0]["status"],"delivered")
   self.assertEqual(self.boda.store.all_records()[0]["status"],"delivered")
+ def test_message_id_collision_rejected(self):
+  first=self.clinic.create_stock_report("HF-COLLISION",[{"item_code":"ITEM-5","quantity":1}])
+  altered=Message.from_json(first.to_json())
+  altered.payload["items"][0]["quantity"]=99
+  with self.assertRaisesRegex(ValueError,"message ID collision"):
+   self.hospital.store.put(altered,"received")
 if __name__=="__main__": unittest.main()
