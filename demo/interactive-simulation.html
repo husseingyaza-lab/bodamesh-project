@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boda-Mesh | Interactive Software Simulation</title>
+<style>
+:root{--bg:#07131f;--panel:#102333;--panel2:#132b3d;--ink:#eef6f7;--muted:#a9bdc7;--teal:#40d6c0;--amber:#ffbf69;--red:#ff7777;--line:#294657}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 5%,#123346 0,transparent 35%),var(--bg);color:var(--ink);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+main{max-width:1180px;margin:auto;padding:28px 22px 50px}.eyebrow{color:var(--teal);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.02;max-width:850px;margin:10px 0 12px;letter-spacing:-.04em}h1 span{color:var(--teal)}.sub{color:var(--muted);max-width:760px;margin:0 0 24px}
+.banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#352b1c;border:1px solid #7c5a2b;color:#ffdb9f;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0 20px}button,select{border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:var(--panel2);color:var(--ink);font-weight:650;cursor:pointer}button.primary{background:var(--teal);border-color:var(--teal);color:#06201e}button:disabled{opacity:.4;cursor:not-allowed}select{font-weight:500}
+.layout{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}.panel{background:linear-gradient(150deg,#112638,#0d1e2b);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 18px 55px #0003}
+.panel h2{font-size:17px;margin:0 0 14px}.network{position:relative;min-height:320px;overflow:hidden;background:linear-gradient(135deg,#0b1b29,#102c3b);border-radius:13px;border:1px solid #244354;padding:22px}
+.nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:center;min-height:235px;position:relative;z-index:2}
+.node{border:1px solid #3a5a6b;background:#142e40;border-radius:14px;padding:14px 10px;text-align:center;transition:.35s;position:relative}
+.node .symbol{font-size:34px;display:block;margin-bottom:8px}.node strong{display:block}.node small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.node.active{border-color:var(--teal);box-shadow:0 0 0 2px #40d6c033,0 0 30px #40d6c022;transform:translateY(-4px)}
+.node.done{border-color:#478c7e}.node.done:after{content:"✓";position:absolute;right:8px;top:6px;color:var(--teal);font-weight:800}
+.track{position:absolute;left:15%;right:15%;top:50%;height:2px;background:var(--line);z-index:1}.track:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--teal),transparent);opacity:.8}
+.packet{position:absolute;top:calc(50% - 19px);left:16%;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--amber);color:#30200b;font-size:19px;box-shadow:0 0 24px #ffbf6966;z-index:3;transition:left .8s cubic-bezier(.2,.8,.2,1)}
+.route-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:0 4%}.route-labels span{width:30%;text-align:center}
+.stage{margin-top:15px;border-left:3px solid var(--teal);padding:9px 13px;background:#102a36;border-radius:0 9px 9px 0;color:#d9eeec}.stage b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:#0a1c29;border:1px solid var(--line);border-radius:12px;padding:13px}.metric small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.metric strong{font-size:27px;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
+.data{margin-top:13px;background:#091a26;border:1px solid var(--line);border-radius:12px;padding:13px}.data h3{font-size:13px;margin:0 0 8px;color:var(--teal)}.data dl{display:grid;grid-template-columns:1fr auto;gap:5px;margin:0;font-size:13px}.data dt{color:var(--muted)}.data dd{margin:0;font-weight:700}
+.log{max-height:230px;overflow:auto;margin:0;padding:0;list-style:none}.log li{border-bottom:1px solid #203a49;padding:8px 0;color:#d0e0e4;font-size:12px}.log time{color:var(--teal);font-variant-numeric:tabular-nums;margin-right:8px}
+.footer{color:var(--muted);font-size:12px;margin-top:17px}.footnote{border-top:1px solid var(--line);padding-top:14px;margin-top:20px;color:var(--muted);font-size:12px}
+.status{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 10px;background:#172c37;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}.dot.off{background:var(--red)}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.nodes{gap:6px}.node{padding:12px 5px}.node .symbol{font-size:27px}.network{padding:12px}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><main>
+<div class="eyebrow">Boda-Mesh • Prototype walkthrough</div>
+<h1>When the signal disappears, <span>the message keeps moving.</span></h1>
+<p class="sub">An interactive model of a proposed store-carry-forward pathway for selected healthcare logistics messages: clinic → motorcycle data mule → hospital gateway.</p>
+<div class="banner"><strong>SIMULATION ONLY</strong> This browser model does not transmit LoRa, use GPS, connect to a real facility, or demonstrate measured range or field performance. All records below are synthetic.</div>
+<div class="toolbar">
+<button class="primary" id="create">Create synthetic report</button><button id="step" disabled>Next step →</button><button id="auto" disabled>▶ Auto-run</button><button id="reset">Reset</button>
+<label class="status"><input id="internet" type="checkbox" checked style="accent-color:var(--teal)"> Internet available</label>
+<label class="status">Speed <select id="speed" style="padding:3px 8px"><option value="1300">Slow</option><option value="800" selected>Normal</option><option value="400">Fast</option></select></label>
+</div>
+<div class="layout">
+<section class="panel">
+<h2>Message journey</h2>
+<div class="network">
+<div class="track"></div><div class="packet" id="packet" style="left:16%">✉</div>
+<div class="nodes">
+<div class="node" id="clinic"><span class="symbol">🏥</span><strong>Clinic node</strong><small>Creates & stores report</small></div>
+<div class="node" id="rider"><span class="symbol">🏍️</span><strong>Rider node</strong><small>Collects, carries & forwards</small></div>
+<div class="node" id="hospital"><span class="symbol">🏨</span><strong>Hospital gateway</strong><small>Persists & acknowledges</small></div>
+</div>
+<div class="route-labels"><span>Local queue</span><span>Store • carry • forward</span><span>Application commit</span></div>
+<div class="stage" id="stage"><b>Ready.</b> Create a synthetic logistics report to begin.</div>
+</div>
+<div class="footer">The local relay path is modelled independently of internet access. Internet availability only represents a possible later upstream sync path.</div>
+</section>
+<aside class="panel">
+<h2>Live simulation metrics</h2>
+<div class="metrics">
+<div class="metric"><small>Reports created</small><strong id="created">0</strong></div>
+<div class="metric"><small>Hospital committed</small><strong id="committed">0</strong></div>
+<div class="metric"><small>Queued / in transit</small><strong id="queued">0</strong></div>
+<div class="metric"><small>Delivery rate</small><strong id="rate">—</strong></div>
+</div>
+<div class="data"><h3>Synthetic stock report</h3><dl>
+<dt>Item</dt><dd>ORS sachets</dd><dt>Available</dt><dd>18 packs</dd><dt>Illustrative threshold</dt><dd>25 packs</dd><dt>Requested</dt><dd>40 packs</dd><dt>Message ID</dt><dd id="msgid">Not created</dd><dt>Message state</dt><dd id="msgstate">Not started</dd>
+</dl></div>
+</aside>
+</div>
+<section class="panel" style="margin-top:16px"><h2>Event log</h2><ul class="log" id="log"><li>Waiting for a synthetic report.</li></ul></section>
+<div class="footnote"><strong>Important distinction:</strong> a packet/frame receipt is not counted as end-to-end delivery. Success is counted only after the destination application has committed the message and returned an acknowledgement. This is a conceptual workflow demonstration, not proof of radio integration, security certification, clinical impact or cost savings.</div>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id);let state=0,created=0,committed=0,active=false,timer=null,msgId=null,started=0;
+const stages=[
+["Ready.","Create a synthetic logistics report to begin."],
+["Clinic report created.","The clinic validates the stock message and saves it to its local durable queue."],
+["Rider collected message.","A nearby rider node accepts and stores a copy. The clinic retains its own record until its next-hop acknowledgement."],
+["Message carried in transit.","The rider carries the stored message along its route. No continuous internet path is required in this model."],
+["Hospital gateway received message.","The gateway validates and persists the complete message locally."],
+["Destination application committed.","The hospital-side application commits the record and issues an acknowledgement. End-to-end delivery is now counted."]
+];
+function log(msg){const li=document.createElement("li");const t=document.createElement("time");t.textContent=new Date().toLocaleTimeString();li.append(t,document.createTextNode(msg));$("log").prepend(li)}
+function update(){const names=["clinic","rider","hospital"];names.forEach((n,i)=>{$(n).classList.toggle("active",state===i+1);$(n).classList.toggle("done",state>i+1)});$("packet").style.left=["16%","16%","50%","50%","84%","84%"][state];$("stage").innerHTML="<b>"+stages[state][0]+"</b> "+stages[state][1];$("created").textContent=created;$("committed").textContent=committed;$("queued").textContent=Math.max(0,created-committed);$("rate").textContent=created?Math.round(committed/created*100)+"%":"—";$("msgstate").textContent=state===0?"Not started":state===5?"Committed + acknowledged":state===4?"Gateway stored":state===3?"In transit":state===2?"Rider stored":"Clinic queued";$("step").disabled=!created||state>=5;$("auto").disabled=!created||state>=5}
+function advance(){if(state>=5)return;state++;update();log(stages[state][0]+" "+stages[state][1]);if(state===5){committed++;update();log("ACK: destination application commit confirmed. Delivery counted.");stop()}}
+function stop(){if(timer)clearInterval(timer);timer=null;active=false;$("auto").textContent="▶ Auto-run"}
+function create(){stop();state=1;created++;committed=0;msgId="BM-"+Math.random().toString(36).slice(2,8).toUpperCase();$("msgid").textContent=msgId;update();log("Synthetic ORS report created: 18 available; threshold 25; request 40. No patient data.");$("step").disabled=false;$("auto").disabled=false}
+$("create").addEventListener("click",create);$("step").addEventListener("click",advance);$("auto").addEventListener("click",()=>{if(active){stop();return}active=true;$("auto").textContent="Ⅱ Pause";timer=setInterval(()=>{advance();if(state>=5)stop()},Number($("speed").value))});$("reset").addEventListener("click",()=>{stop();state=0;created=0;committed=0;msgId=null;$("msgid").textContent="Not created";$("log").innerHTML="<li>Simulation reset. Waiting for a synthetic report.</li>";update()});$("internet").addEventListener("change",e=>{const v=e.target.checked;log("Internet connection marked "+(v?"available":"unavailable")+". Local store-carry-forward simulation remains enabled.");});$("speed").addEventListener("change",()=>{if(active){stop();$("auto").click()}});update()})();
+</script></body></html>
