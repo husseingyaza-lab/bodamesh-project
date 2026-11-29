@@ -31,7 +31,11 @@ class MotorcycleNode(Node):
  def relay_to(self,other):
   count=0
   for msg in self.outgoing():
-   if msg.hop_count<msg.max_hops and other.receive(replace(msg,hop_count=msg.hop_count+1)): count+=1
+   if msg.hop_count>=msg.max_hops: continue
+   candidate=replace(msg,hop_count=msg.hop_count+1)
+   inserted=other.receive(candidate)
+   if inserted or other.store.get(msg.message_id) is not None:
+    self.store.mark(msg.message_id,"delivered"); count+=1
   return count
  def deliver_to(self,hospital):
   count=0
