@@ -3,6 +3,7 @@ from pathlib import Path
 from bodamesh.protocol import Message,sign_message,verify_message
 from bodamesh.store import MessageStore
 from bodamesh.nodes import ClinicNode,MotorcycleNode,HospitalNode
+from bodamesh.dashboard import ingest_message
 class BodaMeshTests(unittest.TestCase):
  def setUp(self):
   self.tmp=tempfile.TemporaryDirectory(); p=Path(self.tmp.name); self.clinic=ClinicNode("clinic-a",MessageStore(p/"c.db")); self.boda=MotorcycleNode("boda-a",MessageStore(p/"b.db")); self.hospital=HospitalNode("hospital",MessageStore(p/"h.db"))
@@ -19,6 +20,9 @@ class BodaMeshTests(unittest.TestCase):
   with self.assertRaises(ValueError): m.validate()
  def test_hmac_integrity(self):
   m=Message.create(message_type="stock_report",origin_node="c",payload={"x":1}); k=b"test-key"; sig=sign_message(m,k); self.assertTrue(verify_message(m,k,sig)); m.payload["x"]=2; self.assertFalse(verify_message(m,k,sig))
+ def test_ingest_ack_after_persist_and_duplicate(self):
+  m=self.clinic.create_stock_report("HF-ACK",[{"item_code":"ITEM-2","quantity":7}]); first=ingest_message(m.to_json(),self.hospital.store); second=ingest_message(m.to_json(),self.hospital.store)
+  self.assertEqual(first["status"],"stored"); self.assertTrue(first["ack"]); self.assertEqual(second["status"],"duplicate"); self.assertEqual(len(self.hospital.store.all_records()),1)
  def test_negative_quantity(self):
   with self.assertRaises(ValueError): self.clinic.create_stock_report("HF-01",[{"item_code":"X","quantity":-1}])
 if __name__=="__main__": unittest.main()
