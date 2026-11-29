@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "bodamesh"
+version = "0.1.0"
+description = "Offline store-carry-forward prototype for rural healthcare logistics reporting"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+[project.scripts]
+bodamesh-demo = "bodamesh.demo:main"
+bodamesh-dashboard = "bodamesh.dashboard:main"
+[tool.setuptools.packages.find]
+where = ["src"]
