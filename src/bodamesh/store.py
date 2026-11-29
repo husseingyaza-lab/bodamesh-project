@@ -18,7 +18,14 @@ class MessageStore:
    if cur.rowcount==1: return True
    existing=db.execute("SELECT body FROM messages WHERE message_id=?",(message.message_id,)).fetchone()
    if existing is None: raise RuntimeError("message disappeared during duplicate check")
-   if existing[0]!=raw: raise ValueError("message ID collision: existing ID has different content")
+   previous=Message.from_json(existing[0])
+   old_identity=previous.to_dict(); new_identity=message.to_dict()
+   # Hop count is the only mutable envelope field during a legitimate relay.
+   old_identity["hop_count"]=0; new_identity["hop_count"]=0
+   if old_identity!=new_identity: raise ValueError("message ID collision: existing ID has different content")
+   # Preserve the greatest hop count so a duplicate cannot reset the forwarding budget.
+   if message.hop_count>previous.hop_count:
+    db.execute("UPDATE messages SET body=? WHERE message_id=?",(raw,message.message_id))
    return False
  def get(self,message_id):
   with self._connect() as db: row=db.execute("SELECT body FROM messages WHERE message_id=?",(message_id,)).fetchone()
