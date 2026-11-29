@@ -30,13 +30,18 @@ class BodaMeshTests(unittest.TestCase):
   self.boda.store.put(m,"received")
   self.assertEqual(self.boda.collect(self.clinic),1)
   self.assertEqual(self.clinic.store.all_records()[0]["status"],"delivered")
+  self.assertEqual(self.boda.store.get(m.message_id).hop_count,1)
  def test_existing_hospital_copy_acknowledges_rider(self):
   m=self.clinic.create_stock_report("HF-ACK3",[{"item_code":"ITEM-4","quantity":3}])
   self.boda.store.put(m,"received")
   self.hospital.store.put(m,"received")
   self.assertEqual(self.boda.deliver_to(self.hospital),1)
   self.assertEqual(self.hospital.store.all_records()[0]["status"],"delivered")
+  self.assertEqual(self.hospital.store.get(m.message_id).hop_count,1)
   self.assertEqual(self.boda.store.all_records()[0]["status"],"delivered")
+ def test_non_finite_quantity_rejected(self):
+  for value in (float("nan"),float("inf"),float("-inf")):
+   with self.assertRaises(ValueError): self.clinic.create_stock_report("HF-NAN",[{"item_code":"ITEM-NAN","quantity":value}])
  def test_message_id_collision_rejected(self):
   first=self.clinic.create_stock_report("HF-COLLISION",[{"item_code":"ITEM-5","quantity":1}])
   altered=Message.from_json(first.to_json())
