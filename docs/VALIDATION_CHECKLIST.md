@@ -7,6 +7,10 @@ This checklist is a controlled handover from the software prototype to hardware 
 - [ ] Confirm the exact logistics workflow with clinic and hospital staff; identify the message owner and who acts on a received report.
 - [ ] Obtain facility leadership approval and agree a named pilot supervisor.
 - [ ] Confirm with Uganda Communications Commission (UCC) the applicable equipment type-approval, spectrum, frequency, power, antenna and operating-condition requirements for the exact selected radio module and configuration.
+- [ ] Check the exact device/model against UCC's published type-approval register and obtain the manufacturer's conformity documents and RF/EMC test evidence.
+- [ ] Ask UCC to classify the exact module/configuration. The UCC Type Approval Framework dated 15 March 2022 says type approval applies to radio-frequency equipment, including ISM equipment, before import/use/sale. Its Annex III distinguishes license-exempt SRDs from restricted SRDs; it describes restricted SRDs as devices up to 25 mW using licensed spectrum and says prior authorization is required before type approval, including restricted SRDs in ISM bands. Do not assume a generic LoRa/ISM label settles the classification.
+- [ ] Ask whether provisional type approval is suitable for a trial or demonstration. The published framework describes provisional approval for trial/testing/demonstration/research/exhibition, normally up to 120 days with a possible extension of up to a further 120 days, subject to its conditions.
+- [ ] Record UCC's written response on whether any separate spectrum authorization, licence or exemption applies to the intended frequency, output power/EIRP, antenna and operating mode.
 - [ ] Record the selected module, firmware, antenna, power settings, configuration and any required approvals before transmitting.
 - [ ] Agree rider participation, consent, safety responsibilities and a no-distraction rule: no handling devices while riding.
 - [ ] Define data minimisation, retention, access control, incident reporting and a deletion process. Do not use patient-identifiable data.
