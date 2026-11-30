@@ -33,6 +33,8 @@ Both browser demonstrations use synthetic data only. They do not use live radio,
 - `demo/README.md` — browser simulation instructions and limitations.
 - `docs/ORIGINAL_PROPOSAL.md` — preserved original proposal.
 - `docs/PROTOCOL.md`, `docs/ARCHITECTURE.md` — application protocol and architecture.
+- `docs/COMMAND_CENTRE_VALIDATION_PLAN.md` — browser simulation acceptance scenarios and evidence rules.
+- `docs/RELIABILITY_ENGINEERING_ROADMAP.md` — message delivery contract, idempotency, durable queues, TTL, retry/ACK policy and engineering backlog.
 - `docs/SECURITY_PRIVACY.md` — security/privacy baseline.
 - `docs/FIRMWARE_INTEGRATION.md` — embedded integration contract.
 - `docs/HARDWARE_SELECTION.md` — provisional hardware categories and selection checks.
