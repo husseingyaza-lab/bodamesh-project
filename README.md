@@ -31,6 +31,7 @@ Open `demo/interactive-simulation.html` directly in a modern browser. It is a st
 - `docs/SECURITY_PRIVACY.md` — security/privacy baseline.
 - `docs/FIRMWARE_INTEGRATION.md` — embedded integration contract.
 - `docs/HARDWARE_SELECTION.md` — provisional hardware categories and selection checks.
+- `docs/UGANDA_UCC_RADIO_COMPLIANCE.md` — UCC 863–870 MHz operating conditions, type approval and procurement/transmission gates.
 - `docs/PILOT_PLAN.md` — pilot stages and evidence plan.
 - `docs/VALIDATION_CHECKLIST.md` — staged readiness gates, hardware/radio test checklist and pilot evaluation record.
 - `docs/DEMO_RUNBOOK.md` — Python dashboard/CLI demo instructions.
