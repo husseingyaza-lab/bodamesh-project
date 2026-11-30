@@ -18,13 +18,18 @@ bodamesh-dashboard --db ./demo-data/hospital.sqlite3
 ```
 Open http://127.0.0.1:8080. The dashboard includes `GET /health`, `GET /api/records`, and `POST /api/messages`; the ingest endpoint acknowledges only after the local SQLite write and returns a duplicate acknowledgement for repeated IDs. The dashboard has no authentication and binds to loopback by default; do not expose it to a facility LAN or the public internet. The optional `--allow-remote` flag is only for isolated trusted lab testing.
 
-## Interactive workshop simulation
-Open `demo/interactive-simulation.html` directly in a modern browser. It is a standalone offline simulation with step/auto-run controls, simulated internet outage, message lifecycle, synthetic ORS stock report and event log. It does not use live radio, GPS or real facility data. See `demo/README.md`.
+## Interactive simulations
+- **[Boda-Mesh Network Command Centre](https://boda-mesh-command-centre.vercel.app/)** — hosted interactive topology, node selection, fault injection, queue/delivery metrics and event stream. The scenario delays are illustrative, and the map is schematic rather than GPS.
+- `demo/index.html` — source for the hosted command centre; open locally in a modern browser if needed.
+- `demo/interactive-simulation.html` — original standalone workshop simulation with step/auto-run controls, simulated internet outage, message lifecycle, synthetic ORS stock report and event log.
+
+Both browser demonstrations use synthetic data only. They do not use live radio, GPS or real facility data. See `demo/README.md`.
 
 ## Repository map
 - `src/bodamesh/` — protocol, SQLite queue, node roles, simulation and dashboard/API.
 - `tests/` — automated tests.
-- `demo/interactive-simulation.html` — standalone browser simulation.
+- `demo/index.html` — hosted network command centre source.
+- `demo/interactive-simulation.html` — original standalone browser simulation.
 - `demo/README.md` — browser simulation instructions and limitations.
 - `docs/ORIGINAL_PROPOSAL.md` — preserved original proposal.
 - `docs/PROTOCOL.md`, `docs/ARCHITECTURE.md` — application protocol and architecture.
