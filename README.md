@@ -34,6 +34,7 @@ Both browser demonstrations use synthetic data only. They do not use live radio,
 - `docs/ORIGINAL_PROPOSAL.md` — preserved original proposal.
 - `docs/PROTOCOL.md`, `docs/ARCHITECTURE.md` — application protocol and architecture.
 - `docs/COMMAND_CENTRE_VALIDATION_PLAN.md` — browser simulation acceptance scenarios and evidence rules.
+- `docs/COMMAND_CENTRE_BROWSER_VALIDATION_2026-11-30.md` — live deployment browser test record, scenario outcomes and limitations.
 - `docs/RELIABILITY_ENGINEERING_ROADMAP.md` — message delivery contract, idempotency, durable queues, TTL, retry/ACK policy and engineering backlog.
 - `docs/SECURITY_PRIVACY.md` — security/privacy baseline.
 - `docs/FIRMWARE_INTEGRATION.md` — embedded integration contract.
